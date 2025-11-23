@@ -43,3 +43,11 @@ logs/
 *.log
 tmp/
 temp/
+
+# 大文件（超过 GitHub 100MB 限制）
+box/.tags
+box/.tags_sorted_by_file
+
+# Ctags 标签文件（大文件）
+.tags
+.tags_sorted_by_file
