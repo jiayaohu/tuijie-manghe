@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.qianchao.blindbox.mapper.BlindCommodityMapper">
+    <select id="selectMhList" resultType="com.qianchao.blindbox.domain.BlindCommodity">
+        SELECT
+            b.id,
+            b.NAME,
+            b.bus_id,
+            b.type_id,
+            b.city_id,
+            b.rele_id,
+            b.type,
+            b.sex,
+            b.cover_img,
+            b.detail_img,
+            b.content,
+            b.expired_time,
+            b.STATUS,
+            b.audit_status,
+            b.hair_num,
+            b.hair_num_day,
+            b.sent_num,
+            b.rede_num,
+            b.return_num,
+            b.price,
+            b.lineation_price,
+            b.prepay_price,
+            b.used_price,
+            b.return_price,
+            b.create_user_id,
+            b.created_at,
+            b.update_user_id,
+            b.updated_at,
+            b.province_id,
+            b.area_id
+        FROM
+            blind_commodity b
+        <where>
+            b.bus_id = #{id}
+            AND b.audit_status = 1
+            AND b.STATUS = 0
+            AND (SELECT COUNT(*) FROM blind_comm_users u WHERE u.rele_id = b.id AND u.status != 2 ) <![CDATA[ < ]]> b.hair_num
+            AND (SELECT COUNT(*) FROM blind_comm_users u WHERE u.rele_id = b.id AND DATEDIFF(u.created_at,NOW())=0 AND u.status != 2 ) <![CDATA[ < ]]> b.hair_num_day
+            <if test="typeId != null and typeId != ''">
+                AND b.type_id = #{typeId}
+            </if>
+            <if test="releId != null and releId != ''">
+                AND b.rele_id = #{releId}
+            </if>
+            <if test="sex != null and sex != ''">
+                AND b.sex !=#{sex}
+            </if>
+        </where>
+    </select>
+</mapper>

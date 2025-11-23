@@ -1,0 +1,34 @@
+
+.top{border-bottom: 1px solid #e8e8e8;}
+.le_slid .top{border-color: #ba1212;}
+.modal{background:url("../images/option06.png") repeat;}
+.iconfont:before{display: none;}
+.nav .navicon{background:no-repeat center;width: 20px;height: 20px;position: absolute;left:9px;top:16px;}
+.nav li a span{padding-left: 20px;}
+.nav li  li a span{padding:0;}
+.navw .nav li a span{}
+.nav li i.nav-up, .nav li i.nav-up-2{background:green;display: inline-block;width: 20px;height: 20px;background:url('../images/navicon/right_arrow.png') no-repeat center;}
+.nav li i.nav-up{top:14px;}
+.nav li i.nav-up-2{top:10px;}
+.nav li.active .nav-t i.nav-up,.nav li.show  i.nav-up-2{background-image: url("../images/navicon/bottom_arrow.png") ;}
+
+.with-summary .nav-scroll .navbar-r{background: url("../images/navicon/right_arrow.png") no-repeat center #520505;}
+.showslider .nav-scroll .navbar-r{background-image: url(../images/navicon/left_arrow.png);}
+.navw .le_slid .nav-t .navicon{width: 45px;height: 45px;left:0;top:4px;}
+.nav .icon-xxbs{background-image: url("../images/navicon/xxbs.png");} 
+.nav .icon-qiandai{background-image: url("../images/navicon/qiandai.png");}
+
+
+.laydate-day-mark{background:url('../images/dian_red.png') no-repeat right top;}
+.zxfocus .focuslabels {}
+.zxfocus ul li a span{background:url("../images/white08.png") repeat-x;}
+.selectbox2 dt:after{display: none;}
+.selectbox2 dt{background: url('../images/arrow_bottom_block.png') no-repeat right center;}
+.selectbox2.show dt{background-image: url("../images/arrow_top_black.png");}
+.layui-laydate-header i{text-indent: -99999px;width:20px;}
+.layui-laydate-header i.laydate-prev-y{background:url("../images/arrow1.png") no-repeat center;}
+.layui-laydate-header i.laydate-next-y{background:url("../images/arrow2.png") no-repeat center;}
+.layui-laydate-header i.laydate-prev-m{background: url("../images/arrowleft.png") no-repeat center;}
+.layui-laydate-header i.laydate-next-m{background: url("../images/arrowright.png") no-repeat center;}
+
+.selother ul li i{background:url('../images/close.png') no-repeat center;}

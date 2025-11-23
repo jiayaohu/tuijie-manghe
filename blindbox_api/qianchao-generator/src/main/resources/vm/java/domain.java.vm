@@ -1,0 +1,31 @@
+package ${packageName}.domain;
+
+import com.baomidou.mybatisplus.annotation.*;
+import lombok.Data;
+
+#foreach ($import in $importList)
+import ${import};
+#end
+
+/**
+ * ${functionName}对象
+ *
+ * @author ${author}
+ * @date ${datetime}
+ */
+@Data
+@TableName("${tableName}")
+public class ${ClassName} {
+#foreach ($column in $columns)
+
+    /**
+     * $column.columnComment
+     */
+    #if($column.javaField == 'createUserId' || $column.javaField == 'createTime')
+    @TableField(fill = FieldFill.INSERT)
+    #elseif($column.javaField == 'updateUserId' || $column.javaField == 'updateTime')
+    @TableField(fill = FieldFill.UPDATE)
+    #end
+    private $column.javaType $column.javaField;
+#end
+}

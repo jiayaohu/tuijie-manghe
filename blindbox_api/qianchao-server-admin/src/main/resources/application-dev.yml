@@ -1,0 +1,176 @@
+# 数据源配置
+spring:
+  datasource:
+    type: com.alibaba.druid.pool.DruidDataSource
+    driverClassName: com.mysql.cj.jdbc.Driver
+    druid:
+      # 主库数据源
+      master:
+        url: jdbc:mysql://192.168.51.200:3308/blindbox?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=true&serverTimezone=GMT%2B8
+        username: root
+        password: 192.168.51.200
+      # 从库数据源
+      slave:
+        # 从数据源开关/默认关闭
+        enabled: false
+        url:
+        username:
+        password:
+      # 初始连接数
+      initialSize: 5
+      # 最小连接池数量
+      minIdle: 10
+      # 最大连接池数量
+      maxActive: 20
+      # 配置获取连接等待超时的时间
+      maxWait: 60000
+      # 配置间隔多久才进行一次检测，检测需要关闭的空闲连接，单位是毫秒
+      timeBetweenEvictionRunsMillis: 60000
+      # 配置一个连接在池中最小生存的时间，单位是毫秒
+      minEvictableIdleTimeMillis: 300000
+      # 配置一个连接在池中最大生存的时间，单位是毫秒
+      maxEvictableIdleTimeMillis: 900000
+      # 配置检测连接是否有效
+      validationQuery: SELECT 1 FROM DUAL
+      testWhileIdle: true
+      testOnBorrow: false
+      testOnReturn: false
+      webStatFilter:
+        enabled: true
+      statViewServlet:
+        enabled: true
+        # 设置白名单，不填则允许所有访问
+        allow:
+        url-pattern: /druid/*
+        # 控制台管理用户名和密码
+        login-username: qianchao
+        login-password: 123456
+      filter:
+        stat:
+          enabled: true
+          # 慢SQL记录
+          log-slow-sql: true
+          slow-sql-millis: 1000
+          merge-sql: true
+        wall:
+          config:
+            multi-statement-allow: true
+
+  # 服务模块
+  devtools:
+    restart:
+      # 热部署开关
+      enabled: false
+  # redis 配置
+  redis:
+    # 地址
+    host: localhost
+    # 端口，默认为6379
+    port: 6379
+    # 数据库索引
+    database: 10
+    # 密码
+    password:
+    # 连接超时时间
+    timeout: 7200
+    lettuce:
+      pool:
+        # 连接池中的最小空闲连接
+        min-idle: 0
+        # 连接池中的最大空闲连接
+        max-idle: 8
+        # 连接池的最大数据库连接数
+        max-active: 8
+        # #连接池最大阻塞等待时间（使用负值表示没有限制）
+        max-wait: -1ms
+
+# springdoc-openapi项目配置
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: alpha
+  api-docs:
+    path: /v3/api-docs
+
+knife4j:
+  # knife4j的增强配置，不需要增强可以不配
+  enable: true
+  openapi:
+    title: 前潮框架后端接口文档
+    description: 开发人员内部使用，上线前请禁用
+    url: www.qianchao.com
+    concat: jyc
+    version: 3.8.5
+    # 条款
+    #terms-of-service-url: www.qianchao.com
+    # 执照许可
+    license: license
+    license-url: www.qianchao.com
+    group: {
+#      "system": {
+#        group-name: 管理后台系统接口,
+#        path-rule: ANT,
+#        path-rule-resources: /system/**,
+#        api-rule: ANNOTATION,
+#        api-rule-resources: ApiOperation
+#      },
+      "business": {
+        group-name: 盲盒业务接口,
+        path-rule: ANT,
+        path-rule-resources: /api/**,
+        api-rule: ANNOTATION,
+        api-rule-resources: ApiOperation
+        #api-rule: PACKAGE,
+        #api-rule-resources: com.qianchao.admin.business.controller
+      }
+    }
+  #cors: false
+  # 设置账号密码
+  #basic:
+  #  enable: true
+  #  username: tianzhitao
+  #  password: 123
+  #  include:
+  #    - /user
+  #production: true
+  setting:
+    #language: zh_cn
+    #enable-swagger-models: true
+    swagger-model-name: 文档模型
+    # 调试页显示刷新变量按钮
+    enable-reload-cache-parameter: true
+    # 请求头请求参数后的AfterScript隐藏
+    enable-after-script: false
+    # 文档管理功能
+    #enable-document-manage: true
+    # 修改接口后接口名上出现小蓝点
+    enable-version: true
+    # 参数缓存，只有在没给example时生效
+    #enable-request-cache: false
+    # 不指定请求类型的，显示7种请求类型的接口
+    #enable-filter-multipart-apis: false
+    # 上个配置不允许展示多种请求后，只展示此配置的请求方式
+    #enable-filter-multipart-api-method-type: POST
+    # 启用指定调试的地址
+    #enable-host: true
+    #enable-host-text: localhost:8080
+    # 动态增减参数
+    enable-dynamic-parameter: true
+    # 是否开启调试功能
+    #enable-debug: false
+    #enable-footer: false
+    enable-footer-custom: true
+    footer-custom-content: Copyright ©2023 qianchao
+    #enable-search: false
+    enable-open-api: false
+    #enable-home-custom: true
+    #home-custom-location:
+    # 是否显示组下拉框
+    #enable-group: false
+    # 是否显示响应状态码栏https://gitee.com/xiaoym/knife4i/issues/I3TEov
+    enable-response-code: false
+  #documents:
+  #  - group: 系统管理接口
+  #    name: 项目文档
+  #    locations: classpath:md/* # classpath:HELP.md

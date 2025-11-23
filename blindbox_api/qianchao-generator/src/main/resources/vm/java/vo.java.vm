@@ -1,0 +1,48 @@
+package ${packageName}.vo;
+
+import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
+import org.hibernate.validator.constraints.Length;
+import lombok.Data;
+
+import javax.validation.constraints.NotBlank;
+#foreach ($import in $importList)
+import ${import};
+#end
+
+/**
+ * @author ${author}
+ * @date ${datetime}
+ */
+@Data
+@ApiModel("${functionName}VO")
+public class ${ClassName}VO {
+    #foreach ($column in $columns)
+        #if($column.insert||$column.pk)
+
+    @ApiModelProperty("$column.columnComment")
+            #set($parentheseIndex=$column.columnComment.indexOf("（"))
+            #if($parentheseIndex != -1)
+                #set($comment=$column.columnComment.substring(0, $parentheseIndex))
+            #else
+                #set($comment=$column.columnComment)
+            #end
+            #if($column.javaType == 'String')
+                #if($column.required)
+    @NotBlank(message = "${comment}不能为空")
+                #end
+                #if($column.minLength && $column.minLength != $column.maxLength)
+                    #set($message="${comment}长度不能少于$column.minLength，不能超过$column.maxLength")
+                #elseif($column.minLength && $column.minLength == $column.maxLength)
+                    #set($message="${comment}长度必须为$column.maxLength")
+                #else
+                    #set($message="${comment}长度不能超过$column.maxLength")
+                #end
+                #if($column.maxLength)
+    @Length(max = $column.maxLength,#if($column.minLength) min = $column.minLength,#end message = "${message}")
+                #end
+            #end
+    private $column.javaType $column.javaField;
+        #end
+    #end
+}

@@ -1,0 +1,45 @@
+# 通用忽略文件
+.DS_Store
+*.log
+*.tmp
+.env
+.idea/
+.vscode/
+
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# PHP
+vendor/
+composer.lock
+
+# Java
+target/
+*.class
+*.jar
+*.war
+.mvn/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+venv/
+env/
+
+# 编译文件
+dist/
+build/
+*.o
+*.a
+
+# 日志和临时文件
+logs/
+*.log
+tmp/
+temp/

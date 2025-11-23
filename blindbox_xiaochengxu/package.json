@@ -1,0 +1,15 @@
+{
+    "id": "time-rang",
+    "displayName": "时间范围选择器基于uView-ui组件的时间组件",
+    "version": "1.0",
+    "description": "时间范围选择器此插件依赖uView",
+    "keywords": [
+        "时间、时间范围、年月日"
+    ],
+    "dcloudext": {
+        "category": [
+            "前端组件",
+            "通用组件"
+        ]
+    }
+}

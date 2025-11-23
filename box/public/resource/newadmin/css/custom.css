@@ -1,0 +1,225 @@
+.fileBox h2 {
+    font-size: inherit;
+    text-align: inherit;
+    padding: 0;
+}
+
+
+.checklistWrap .cum3 .feng {
+    width: 50px;
+}
+
+
+.notice_modal {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    left: 0;
+    background: rgba(0, 0, 0, .65);
+    z-index: 999;
+    top: 90px;
+    display: none;
+}
+
+.notice_modal2 {
+    display: none;
+}
+
+.modalfull .info {
+    background: #fff;
+    width: 500px;
+    position: absolute;
+    left: 50%;
+    top: 20px;
+    padding: 15px 0 15px 15px;
+    border-radius: 6px;
+}
+
+.notice_modal2 .info {
+    box-shadow: 0 10px 10px rgba(0, 0, 0, .1);
+    z-index: 999
+}
+
+.modalfull .info .mt {
+    position: absolute;
+    top: -9px;
+    left: 50%;
+    display: block;
+    width: 16px;
+    height: 10px;
+    background: url("../images/sj.png") no-repeat;
+    margin-left: -8px;
+}
+
+.modalfull .info .cum span {
+}
+
+.modalfull .info ul {
+    height: 300px;
+    overflow: auto;
+    margin: 0;
+    padding-right: 15px;
+}
+
+.modalfull .info ul li {
+    overflow: hidden;
+    padding: 5px 3px;
+}
+
+.modalfull .info ul li a {
+    display: inline-block;
+    max-width: 69%;
+    color: #666;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding: 2px 0;
+    float: left;
+    white-space: nowrap;
+}
+
+.modalfull .info ul li span {
+    float: right;
+    color: #999;
+    font-size: 12px;
+}
+
+.modalfull .info ul li em, .modalfull .info .cum span {
+    color: #cb1c1d;
+    display: inline-block;
+    float: left;
+    border: 1px solid #cb1c1d;
+    border-radius: 3px;
+    padding: 1px 5px;
+    font-size: 10px;
+    margin: 0 2px;
+}
+
+.modalfull .info .cum span {
+    float: none;
+}
+
+.modalfull .info .cum a {
+    display: block;
+    font-weight: 600;
+    padding: 5px;
+    color: #333;
+}
+
+.modalfull .info .m_close {
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    display: block;
+    width: 16px;
+    height: 16px;
+    z-index: 999;
+}
+
+.modalfull .info .m_close img {
+    width: 100%;
+}
+
+.label-info {
+    background: #cb1c1d;
+    border-radius: 3px;
+    padding: 3px;
+    margin-top: 28px;
+}
+.control-label{
+    position: relative;
+}
+.control-label em {
+    color: red;
+    position: absolute;
+    right: 6px;
+    top:7px;
+}
+
+.bgray {
+    background: #ddd;
+}
+
+.paperWrap .cum .number {
+    margin-left: 210px;
+    width: 35px
+}
+
+.page a.active {
+    color: #cb1c1d;
+    border-color: #cb1c1d
+}
+
+@font-face {
+    font-family: my_fangzhengxiaobiao;
+    src: url("../font/fangzhengxiaobiao.woff"), url("../font/fangzhengxiaobiao.woff2"), url("../font/fangzhengxiaobiao.ttf");
+}
+
+@font-face {
+    font-family: my_heiti;
+    src: url("../font/heiti.woff"), url("../font/heiti.woff2"), url("../font/heiti.ttf");
+}
+
+@font-face {
+    font-family: my_kaiti;
+    src: url("../font/kaiti.woff"), url("../font/kaiti.woff2"), url("../font/kaiti.ttf");
+}
+
+@font-face {
+    font-family: my_fangsong;
+    src: url("../font/fangsong.woff"), url("../font/fangsong.woff2"), url("../font/fangsong.ttf");
+}
+
+.fileBox h1,.c_h1, .fileBox h1 b, .fileBox h1 span {
+    font-family: my_fangzhengxiaobiao !important;
+    font-weight: normal !important;
+    font-size: 29px !important;
+    line-height: 30px !important;
+    padding: 0 !important;
+}
+
+.fileBox h1 strong {
+    font-weight: bold;
+}
+
+.fileBox h2,.c_h2, .fileBox h2 b, .fileBox h2 span {
+    font-family: my_heiti !important;
+    font-weight: normal !important;
+    font-size: 21px !important;
+    line-height: 30px !important;
+}
+
+.fileBox h2 strong {
+    font-weight: bold;
+}
+
+.fileBox h3,.c_h3, .fileBox h3 b, .fileBox h3 span {
+    font-family: my_kaiti !important;
+    font-weight: normal !important;
+    font-size: 21px !important;
+    line-height: 30px !important;
+}
+
+.fileBox h3 strong {
+    font-weight: bold;
+}
+
+.fileBox h4,.c_h4, .fileBox h4 b, .fileBox h4 span {
+    font-family: my_fangsong !important;
+    font-weight: bold !important;
+    font-size: 21px !important;
+    line-height: 30px !important;
+}
+
+.fileBox h4 strong {
+    font-weight: bold;
+}
+
+.fileBox p,.c_p, .fileBox p span, .fileBox p strong, .fileBox p b, .fileBox, .fileBox div {
+    font-family: my_fangsong;
+    font-size: 18px;
+    line-height: 30px;
+}
+.c_p{font-weight: 500;}
+
+h2,h1,h4,h3{margin-top:5px; margin-bottom:3px;}
+.sq_lc .current_step h3{font-weight:bold;}

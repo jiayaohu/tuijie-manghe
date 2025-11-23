@@ -1,0 +1,62 @@
+@font-face{
+    font-family:my_fangzhengxiaobiao;
+    src:url("../font/fangzhengxiaobiao.woff"),url("../font/fangzhengxiaobiao.woff2"),url("../font/fangzhengxiaobiao.ttf");
+}
+@font-face{
+    font-family:my_heiti;
+    src:url("../font/heiti.woff"),url("../font/heiti.woff2"),url("../font/heiti.ttf");
+}
+@font-face{
+    font-family:my_kaiti;
+    src:url("../font/kaiti.woff"),url("../font/kaiti.woff2"),url("../font/kaiti.ttf");
+}
+@font-face{
+    font-family:my_fangsong;
+    src:url("../font/fangsong.woff"),url("../font/fangsong.woff2"),url("../font/fangsong.ttf");
+}
+h1,.c_h1{
+    font-family:my_fangzhengxiaobiao;
+    font-size:29px;
+    line-height:29px;
+    letter-spacing: 6px;
+}
+h1 strong {
+    font-weight:bold;
+}
+h2,.c_h2{
+    font-family:my_heiti;
+    font-size:21px;
+    line-height:21px;
+}
+h2 strong {
+    font-weight:bold;
+}
+h3,.c_h3{
+    font-family:my_kaiti;
+    font-size:21px;
+    line-height:21px;
+}
+h3 strong {
+    font-weight:bold;
+}
+h4,.c_h4{
+    font-family:my_fangsong;
+    font-size:21px;
+    line-height:21px;
+}
+h4 strong {
+    font-weight:bold;
+}
+p,.c_p,.ke-content{
+    font-family:my_fangsong;
+    font-size:21px;
+    line-height:21px;
+}
+.c_p{font-weight: 500;
+    font-family:my_fangsong;
+    font-size:21px;
+    line-height:21px;
+}
+
+
+h2,h1,h4,h3{margin-top:5px; margin-bottom:3px;}

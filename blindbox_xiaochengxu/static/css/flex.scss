@@ -1,0 +1,78 @@
+.flex{display: flex;display: -webkit-flex;}
+// 方向
+.flex-row{flex-direction: row;}	
+.flex-row-reverse{flex-direction: row-reverse;}		
+.flex-col{flex-direction: column;}		
+.flex-col-reverse{flex-direction: column-reverse;}		
+// 是否换行
+.flex-wrap{flex-wrap: wrap;}
+.flex-wrap-reverse{flex-wrap: wrap-reverse;}
+.flex-nowrap{flex-wrap: nowrap;}
+// 横向对齐内容
+.content-normal{align-content: normal;}
+.content-center{align-content: center;}
+.content-start{align-content: flex-start;}
+.content-end{align-content: flex-end;}
+.content-between{align-content: space-between;}
+.content-around{align-content: space-around;}
+.content-evenly{align-content: space-evenly;}
+.content-baseline{align-content: baseline;}
+.content-stretch{align-content: stretch;}
+// 横向对齐条目
+.items-start{align-items: flex-start;}	
+.items-end{align-items: flex-end;}	
+.items-center{align-items: center;}	
+.items-baseline{align-items: baseline;}	
+.items-stretch{align-items: stretch;}
+// 横向对齐自身
+.self-auto{align-self: auto;}
+.self-start{align-self: flex-start;}
+.self-end{align-self: flex-end;}
+.self-center{align-self: center;}
+.self-stretch{align-self: stretch;}
+.self-baseline{align-self: baseline;}
+// 纵向对齐内容
+.justify-normal{justify-content: normal;}
+.justify-start{justify-content: flex-start;}
+.justify-end{justify-content: flex-end;}
+.justify-center {justify-content: center;}
+.justify-between{justify-content: space-between;}
+.justify-around	{justify-content: space-around;}
+.justify-evenly	{justify-content: space-evenly;}
+.justify-stretch{justify-content: stretch;}
+// 纵向对齐条目
+.justify-items-start{justify-items: start;}
+.justify-items-end{justify-items: end;}
+.justify-items-center{justify-items: center;}
+.justify-items-stretch{justify-items: stretch;}
+// 纵向对齐自身
+.justify-self-auto{justify-self: auto;}
+.justify-self-start{justify-self: start;}
+.justify-self-end{justify-self: end;}
+.justify-self-center{justify-self: center;}
+.justify-self-stretch{justify-self: stretch;}
+
+
+// container  容器  [自定义名称]-container 例如：index-contaienr
+// header  头部   [自定义名称]-header 例如：index-header
+// footer 底部   [自定义名称]-footer 例如：index-footer
+// nav 主导航 [自定义名称]-nav 例如：index-nav
+// subnav 二级导航 [自定义名称]-subnav 例如：index-subnav
+// menu 菜单 [自定义名称]-menu 例如：index-menu
+// submenu 子菜单 [自定义名称]-submenu 例如：index-menu-submenu
+// sidebar 侧栏 [自定义名称]-sidebar 例如：index-sidebar
+// sidebar_l  左侧栏 [自定义名称]-sidebar-sidebar_l 例如：index-sidebar-sidebar_l
+// sidebar_r  右侧栏 [自定义名称]-sidebar-sidebar_r 例如：index-sidebar-sidebar_r
+// main 页面主体 [自定义名称]-main 例如：index-main
+// tag || tags 标签 [自定义名称]-tags 例如：index-tags
+// card 卡片 [自定义名称]-card 例如：index-card
+// msg || message 消息 [自定义名称]-message例如：index-message
+// title 标题 [自定义名称]-title 例如：index-title
+// logo   [自定义名称]-logo 例如：index-logo
+// group 列表外层  [自定义名称]-group 例如：index-group
+// group-item 列表内层 [自定义名称]-group-group-item 例如：index-group-group-item
+// button 按钮 [自定义名称]-button 例如：index-button
+// download  下载   [自定义名称]-download 例如：index-download
+// image  图片  [自定义名称]-image 例如：index-image
+// info  信息  [自定义名称]-info 例如：index-info
+// content 内容   [自定义名称]-content 例如：index-content

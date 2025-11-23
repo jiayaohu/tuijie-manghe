@@ -1,0 +1,210 @@
+<template>
+  <el-dialog :title="title" :visible.sync="visible" width="500px" :close-on-click-modal="false" append-to-body>
+    <el-form
+      :model="form"
+      :rules="rules"
+      label-width="80px"
+      :disabled="isView"
+      :hide-required-asterisk="isView"
+      v-loading="loading"
+      ref="form">
+        #foreach($column in $columns)
+            #set($field=$column.javaField)
+            #if($column.insert && !$column.pk)
+                #if(($column.usableColumn) || (!$column.superColumn))
+                    #set($parentheseIndex=$column.columnComment.indexOf("（"))
+                    #if($parentheseIndex != -1)
+                        #set($comment=$column.columnComment.substring(0, $parentheseIndex))
+                    #else
+                        #set($comment=$column.columnComment)
+                    #end
+                    #set($dictType=$column.dictType)
+                    #if($column.htmlType == "input")
+      <el-form-item label="${comment}" prop="${field}">
+        <el-input v-model="form.${field}" placeholder="请输入${comment}" maxlength="$column.maxLength"/>
+      </el-form-item>
+                    #elseif($column.htmlType == "inputNumber")
+      <el-form-item label="${comment}" prop="${field}">
+        <el-input-number v-model="form.${field}" :maxlength="2147483647"/>
+      </el-form-item>
+                    #elseif($column.htmlType == "imageUpload")
+      <el-form-item label="${comment}" prop="${field}">
+        <image-upload v-model="form.${field}"/>
+      </el-form-item>
+                    #elseif($column.htmlType == "fileUpload")
+      <el-form-item label="${comment}" prop="${field}">
+        <file-upload v-model="form.${field}"/>
+      </el-form-item>
+                    #elseif($column.htmlType == "editor")
+      <el-form-item label="${comment}">
+        <editor v-model="form.${field}" :min-height="192" :readOnly="isView"/>
+      </el-form-item>
+                    #elseif($column.htmlType == "select" && "" != $dictType)
+      <el-form-item label="${comment}" prop="${field}">
+        <el-select v-model="form.${field}" placeholder="请选择${comment}">
+          <el-option
+              v-for="dict in dict.type.${dictType}"
+              :key="dict.value"
+              :label="dict.label"
+              #if($column.javaType == "Integer" || $column.javaType == "Long")
+              :value="parseInt(dict.value)"
+              #else
+              :value="dict.value"
+              #end
+          ></el-option>
+        </el-select>
+      </el-form-item>
+                    #elseif($column.htmlType == "select" && $dictType)
+      <el-form-item label="${comment}" prop="${field}">
+        <el-select v-model="form.${field}" placeholder="请选择${comment}">
+          <el-option label="请选择字典生成" value="" />
+        </el-select>
+      </el-form-item>
+                    #elseif($column.htmlType == "checkbox" && "" != $dictType)
+      <el-form-item label="${comment}" prop="${field}">
+        <el-checkbox-group v-model="form.${field}">
+          <el-checkbox
+              v-for="dict in dict.type.${dictType}"
+              :key="dict.value"
+              :label="dict.value">
+            {{dict.label}}
+          </el-checkbox>
+        </el-checkbox-group>
+      </el-form-item>
+                    #elseif($column.htmlType == "checkbox" && $dictType)
+      <el-form-item label="${comment}" prop="${field}">
+        <el-checkbox-group v-model="form.${field}">
+          <el-checkbox>请选择字典生成</el-checkbox>
+        </el-checkbox-group>
+      </el-form-item>
+                    #elseif($column.htmlType == "radio" && "" != $dictType)
+      <el-form-item label="${comment}" prop="${field}">
+        <el-radio-group v-model="form.${field}">
+          <el-radio
+              v-for="dict in dict.type.${dictType}"
+              :key="dict.value"
+              #if($column.javaType == "Integer" || $column.javaType == "Long")
+              :label="parseInt(dict.value)"
+              #else
+              :label="dict.value"
+              #end
+          >{{dict.label}}</el-radio>
+        </el-radio-group>
+      </el-form-item>
+                    #elseif($column.htmlType == "radio" && $dictType)
+      <el-form-item label="${comment}" prop="${field}">
+        <el-radio-group v-model="form.${field}">
+          <el-radio label="1">请选择字典生成</el-radio>
+        </el-radio-group>
+      </el-form-item>
+                    #elseif($column.htmlType == "datetime")
+      <el-form-item label="${comment}" prop="${field}">
+        <el-date-picker clearable
+                        v-model="form.${field}"
+                        type="date"
+                        value-format="yyyy-MM-dd"
+                        placeholder="请选择${comment}">
+        </el-date-picker>
+      </el-form-item>
+                    #elseif($column.htmlType == "textarea")
+      <el-form-item label="${comment}" prop="${field}">
+        <el-input v-model="form.${field}" type="textarea" placeholder="请输入内容" />
+      </el-form-item>
+                    #end
+                #end
+            #end
+        #end
+    </el-form>
+    <div slot="footer" class="dialog-footer">
+      <el-button size="mini" @click="submitForm" v-if="!isView" type="primary">确 定</el-button>
+      <el-button size="mini" @click="visible = false">取 消</el-button>
+    </div>
+  </el-dialog>
+</template>
+
+<script>
+
+  export default {
+    #if(${dicts} != '')
+    dicts: [${dicts}],
+    #end
+    data() {
+      return {
+        isView: false,
+        title: '',
+        visible: false,
+        loading: false,
+        form: {},
+        rules: {
+#foreach($column in $columns)
+  #if($column.required || $column.minLength)
+          $column.javaField: [
+                  #if($column.required)
+          {required: true, message: '请输入$column.columnComment', trigger: 'blur'},
+                  #end
+                  #if($column.minLength)
+          {min: $column.minLength, message: '${column.columnComment}长度不得小于$column.minLength', trigger: 'blur'}
+                  #end
+          ],
+  #end
+#end
+        }
+      }
+    },
+    methods: {
+      init(id, isView) {
+        // 1.重置表单并设置默认值
+        this.reset();
+        this.form.id = id;
+        this.isView = isView;
+        // 2.确定标题
+        this.title = `${functionName}#[[$]]#{isView ? '详情' : (id ? '修改' : '新增')}`
+        // 3.显示弹出
+        this.visible = true;
+        // 4.获取数据
+        if (id) {
+          this.loading = true;
+          get${BusinessName}(id).then(({data}) => {
+            this.form = data;
+            this.loading = false;
+          });
+        }
+      },
+      /** 提交按钮 */
+      submitForm() {
+        this.#[[$]]#refs["form"].validate(valid => {
+          if (valid) {
+            if (this.form.id) {
+              update${BusinessName}(this.form).then(({msg}) => {
+                this.#[[$modal]]#.msgSuccess(msg);
+                this.visible = false;
+                this.#[[$emit]]#('refreshList');
+              });
+            } else {
+              add${BusinessName}(this.form).then(({msg}) => {
+                this.#[[$modal]]#.msgSuccess(msg);
+                this.visible = false;
+                this.#[[$emit]]#('refreshList');
+              });
+            }
+          }
+        });
+      },
+      // 表单重置
+      reset() {
+        this.form = {
+          #foreach ($column in $columns)
+            #if($column.insert||$column.pk)
+              #if($column.htmlType == "checkbox")
+          $column.javaField: []#if($foreach.count != $columns.size()),#end
+              #else
+          $column.javaField: null#if($foreach.count != $columns.size()),#end
+              #end
+            #end
+          #end
+        };
+        this.resetForm("form");
+      }
+    }
+  }
+</script>
